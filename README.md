@@ -4,9 +4,9 @@ Let's talk about how how to choose a middleware for a next-generation ADAS Stack
 
 Some of the challenges that a middleware supporting an ADAS stack has to deal with are:
 
-- It needs to wrangling huge amounts of data (from large sensor data, to model features maps getting shared).
+- It needs to wrangle huge amounts of data (from large sensor data, to model features maps getting shared).
 - Theres's a lot of chatter going on, and there are many routes to deliver the messages. The middleware needs to always choose the smartest route.
-- While most of that ADAS software now lives on big HPC-style boxes running Linux or QNX, the car still has a pile of smaller MCUs doing safety-critical work. Those worlds have to talk to each other and how the middleware deals with briding the worlds can be messy.
+- While most of that ADAS software nowadays lives on big HPC-style boxes running Linux or QNX, the car still has a pile of smaller MCUs doing safety-critical work. Those worlds have to talk to each other and how the middleware deals with briding the worlds can be messy.
 
 We'll walk through the use cases that actually showed up, how we turned those into requirements (and what we _didn't_ care about), and then look at three candidates — **DDS\***, **Zenoh**, and **Subspace** — side by side.
 
