@@ -19,7 +19,7 @@ On the MCU side, a lot of boards run classic AUTOSAR, and even the ones that don
 SOME/IP is a middleware in its own right, and not a bad one by any means but it is not a great fit for most of what we want on the HPC side. Primarily because it was never designed to solve the use cases of an ADAS Stack.
 Given how deeply SOME/IP is entrenched in the Automotive DNA, we shouldn't try to rip SOME/IP out of the car. The real problem is: pick something good for the ADAS nodes, then bridge it to SOME/IP efficiently (most MCU comms tends to use pretty small PDU anyway).
 
-Data oriented design is a cornerstone of our software architecture, so Topic based Pub/Sub and RPCs with the middleware of choice is the preferred form of communication (which doesn't fit seamlessly with the SOME/IP model), so we decided that SOME/IP should effectively be abstracted away as a low level routing implementation detail to the average ADAS user.
+Data oriented design is a cornerstone of most robotic systems, so Topic based Pub/Sub and RPCs with the middleware of choice is the preferred form of communication (which doesn't fit seamlessly with the SOME/IP model), so we decided that SOME/IP should effectively be abstracted away as a low level routing implementation detail to the average ADAS user.
 
 ## What we actually needed to do
 
@@ -31,7 +31,7 @@ There are many specific use cases, but rather than go into each one, here are li
 4. **Diagnostics** — stuff that eventually gets marshalled toward a UDS server.
 5. **Big payloads** — video, lidar. Drivers often write straight into shared memory; if the middleware copies that again, you feel it.
 6. **Variable-sized messages** — without vaporizing history buffers or forcing awkward fixed ceilings.
-7. **Mixed serialization** — SOME/IP, ROS, Protobuf, and our zero-copy SOME/IP library (`Zerosome`). The middleware shouldn't pick a favorite.
+7. **Mixed serialization** — SOME/IP, ROS, Protobuf. The middleware shouldn't pick a favorite.
 8. **Interoperates with a good ecosystem of apps** - For data recording, snooping topics etc.
 
 ## How we turned that into requirements
